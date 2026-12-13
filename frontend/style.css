@@ -1,0 +1,301 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /* border: 1px solid lightgreen; */
+  font-family: "Bricolage Grotesque", sans-serif;
+}
+
+body{
+  display: flex;
+  justify-content: center;
+  align-items:center;
+  min-height: 100vh;
+}
+
+.container{
+  background:lightblue;
+  padding: 1rem;
+  border-radius: 1rem;
+  width: 70%;
+  height: fit-content;
+}
+
+.container h3{
+  font-size: 3rem;
+  text-align: center;
+}
+
+.container p{
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.container input{
+  width: 80%;
+  padding: 1rem;
+  border-radius: .5rem;
+  border-style: none;
+}
+
+
+.container input:focus{
+  outline: none;
+}
+
+.container #add,
+.container #clear{
+  padding: .5rem;
+  width: 8%;
+  border-radius: 1rem;
+  border-style: none;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.container #add{
+  margin-right: 2px;
+}
+
+.container #add:hover{
+  background: lightgreen;
+  transform: scale(1.1) translateY(-2px);
+}
+
+.container #clear:hover{
+  background: rgb(255, 70, 70);
+  transform: scale(1.1) translateY(-2px);
+}
+
+button{
+  color: black;
+}
+
+input,
+textarea{
+  font-size: 1rem;
+}
+
+.content{
+  margin-top: 2rem;
+  max-height: 300px;
+  overflow-y: auto;
+  position: relative;
+  border-spacing: 0;
+  box-shadow: 0 0 5px rgb(249, 139, 139);
+  border-radius: .5rem;
+  padding: 0 .5rem 0 .5rem;
+}
+
+.task-table{
+  width: 100%;
+  border-collapse: collapse;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  table-layout: fixed;
+}
+
+.task-table thead th{
+  background: white;
+  position: sticky;
+  top:0;
+  z-index: 2;
+}
+
+td{
+  padding: 10px;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.btn{
+  gap: 1rem;
+}
+
+th{
+  font-size: 1.2rem;
+}
+
+button{
+  cursor: pointer;
+}
+
+#editBtn,
+#deleteBtn{
+  width: 20%;
+  padding: .3rem;
+  border-radius: .5rem;
+  transition: all .4s ease;
+  border-style: none;
+  font-weight: 700;
+}
+
+#editBtn{
+  background: rgb(255, 102, 0);
+}
+
+#deleteBtn{
+  background: red;
+}
+
+#editBtn:hover{
+  transform:  translateY(-2px);
+  background: transparent;
+  border-color: rgb(255, 102, 0);
+  color: rgb(255, 102, 0);
+  font-weight: 700;
+}
+
+
+#deleteBtn:hover{
+  transform: translateY(-2px);
+  background: transparent;
+  border-color: rgb(255, 0, 0);
+  color: rgb(255, 0, 0);
+  font-weight: 700;
+}
+
+.modal{
+  position: fixed;
+  inset: 0;
+  z-index:9999;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.modal.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.msgModal{
+  position: fixed;
+  inset: 0;
+  z-index:9999;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.msgModal.shows {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.msgModal .contentMsgModal{
+  width: 20%;
+  text-align: center;
+  padding: .5rem;
+  background: lightcyan;
+  border-radius: .5rem;
+  height: fit-content;
+
+}
+
+.msgModal.shows .contentMsgModal{
+  animation: pop .3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes pop{
+  from{
+    transform: scale(1);
+  }
+  to{
+    transform: scale(1.2);
+  }
+}
+
+
+.contentMsgModal h3{
+  font-size: 1.2rem;
+}
+
+.msgModal #okBtn{
+  padding: .5rem;
+  margin-top: 1rem;
+  border-radius: .5rem;
+  border-style: none;
+  cursor: pointer;
+  transition: .3s ease;
+  background-color: lightgreen;
+}
+
+.msgModal #okBtn:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 0 10px rgb(144, 238, 144);
+}
+
+.top{
+  display: flex;
+  justify-content: space-between;
+}
+
+.contentModal{
+  padding: 1rem;
+  background: rgb(237, 179, 188);
+  border-radius: .5rem;
+  width: 30%;
+  height: fit-content;
+}
+
+.top h3{
+  font-size: 2rem;
+}
+
+.top #closeModal{
+  padding: .5rem;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  border-style: none;
+  transition: .3s ease;
+}
+
+.top #closeModal:hover{
+  transform: translateY(-3px);
+  background: red;
+  color: white;
+  box-shadow: 0 0 10px rgb(255, 56, 56);
+}
+
+.contentModal #taskInputUpdate{
+  padding: .5rem;
+  width: 80%;
+  border-radius: .5rem;
+  border-style: none;
+  margin-top: 1rem;
+}
+
+.contentModal #taskInputUpdate:focus{
+  outline: none;
+}
+
+.contentModal #update{
+  padding: .5rem;
+  border-radius: .5rem;
+  border-style: none;
+  cursor: pointer;
+  transition: .3s ease;
+  background-color: lightgreen;
+}
+
+.contentModal #update:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 0 10px rgb(144, 238, 144);
+}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To Do | List</title>
+  <script defer src="script.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Angkor&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Caveat:wght@400..700&family=Comic+Relief:wght@400;700&family=Dosis:wght@200..800&family=Exo:ital,wght@0,100..900;1,100..900&family=Fasthand&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto+Flex:opsz,wght,XOPQ,XTRA,YOPQ,YTDE,YTFI,YTLC,YTUC@8..144,100..1000,96,468,79,-203,738,514,712&family=Tiny5+Duo:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <h3>To Do List</h3>
+    <p>Add your task here</p>
+    <input type="text" id="taskInput" placeholder="Write some task">
+    <button id="add">Add</button>
+    <button id="clear">Clear</button>
+
+    <div class="task" id="task">
+      
+    </div>
+  </div>
+
+  <div class="modal" id="taskModal">
+    <div class="contentModal">
+      <div class="top">
+        <h3>Update task</h3>
+        <button id="closeModal">X</button>
+      </div>
+      <input type="text" id="taskInputUpdate" placeholder="Write some task">
+      <button id="update">Update</button>
+    </div>
+  </div>
+
+  <div class="msgModal" id="msgModal">
+    <div class="contentMsgModal">
+      <h3 id="msg">wrong</h3>
+      <button id="okBtn">Okay</button>
+    </div>
+  </div>
+</body>
+</html>
